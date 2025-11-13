@@ -5,7 +5,6 @@ import styles from './lane.scss';
 import { dropBehavior, DROPPED } from '../behaviors/dragDropBehaviors';
 import { CARD_DROPPED } from '../constants';
 
-// x-1837636-now-card-component
 const view = (state) => {
 	const {
 		properties: {title, cards, laneId}
@@ -69,7 +68,7 @@ createCustomElement('example-lane', {
 						header: { type: 'string' },
 						content: { type: 'string' },
 						footer: { type: 'string' },
-						laneId: { type: 'string' },
+						lane: { type: 'string' },
 						backgroundColor: { type: 'string' }
 					}
 				}
@@ -83,11 +82,16 @@ createCustomElement('example-lane', {
 			properties: {laneId},
 			dispatch,
 			action: {
-				payload: {data}
+				payload
 			}
 		}) {
-			// Update the card's laneId when dropped
-			const nextCard = {...data, laneId: laneId};
+			console.log('Lane DROPPED - received payload:', payload);
+			console.log('Lane DROPPED - target laneId:', laneId);
+			
+			const nextCard = {...payload, lane: laneId};
+			
+			console.log('Lane DROPPED - dispatching CARD_DROPPED:', nextCard);
+			
 			dispatch(CARD_DROPPED, nextCard);
 		}
 	},

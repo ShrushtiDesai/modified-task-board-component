@@ -8,7 +8,6 @@ const view = (state, { updateState, dispatch }) => {
 	const { properties, isClicked } = state;
 	const { backgroundColor, cardData } = properties;
 
-	// Safely access cardData properties
 	const cardHeader = (cardData && cardData.header) || "Default Header";
 	const cardContent = (cardData && cardData.content) || "No content";
 	const cardFooter = (cardData && cardData.footer) || "No footer";
@@ -19,12 +18,10 @@ const view = (state, { updateState, dispatch }) => {
 	const handleCardClick = () => {
 		console.log('Card clicked');
 		
-		// Toggle clicked state
 		updateState({
 			isClicked: !isClicked
 		});
 
-		// Dispatch event
 		dispatch('CARD_CLICKED', {
 			cardId: cardData.cardId,
 			isClicked: !isClicked,
@@ -126,20 +123,21 @@ createCustomElement("card-component", {
 			}
 		}
 	},
-	behaviors: [
-		{
-			behavior: dragBehavior,
-			options: {
-				getData({ properties }) {
-					return {
-						cardId: properties.cardData?.cardId || '',
-						laneId: properties.cardData?.laneId || '',
-						header: properties.cardData?.header || '',
-						content: properties.cardData?.content || '',
-						footer: properties.cardData?.footer || ''
-					};
-				}
-			}
-		}
-	],
+behaviors: [
+    {
+        behavior: dragBehavior,
+        options: {
+            getData({ properties }) {
+                console.log('Card getData - properties:', properties);
+                return {
+                    cardId: properties.cardData?.cardId || '',
+                    lane: properties.cardData?.laneId || '', // FIXED: Use 'lane' key
+                    header: properties.cardData?.header || '',
+                    content: properties.cardData?.content || '',
+                    footer: properties.cardData?.footer || ''
+                };
+            }
+        }
+    }
+],
 });
