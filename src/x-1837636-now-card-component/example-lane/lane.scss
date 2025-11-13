@@ -1,0 +1,77 @@
+.lane {
+	display: flex;
+	flex-direction: column;
+	background-color: #ffffff;
+	border-radius: 12px;
+	padding: 16px;
+	min-width: 320px;
+	max-width: 320px;
+	flex-shrink: 0;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+	transition: background-color 0.2s ease;
+	min-height: 400px;
+
+	&.drag-over {
+		background-color: #e3f2fd;
+		border: 2px dashed #2196f3;
+
+		.lane-content {
+			background-color: #bbdefb;
+		}
+	}
+
+	.lane-header {
+		display: flex;
+		justify-content: space-between;
+		align-items: center;
+		padding-bottom: 16px;
+		border-bottom: 2px solid #e0e0e0;
+		margin-bottom: 16px;
+
+		h3 {
+			margin: 0;
+			font-size: 18px;
+			font-weight: 600;
+			color: #333;
+		}
+
+		.card-count {
+			background-color: #6c757d;
+			color: white;
+			border-radius: 16px;
+			padding: 4px 12px;
+			font-size: 13px;
+			font-weight: 600;
+			min-width: 24px;
+			text-align: center;
+		}
+	}
+
+	.lane-content {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		padding: 8px;
+		border-radius: 8px;
+		transition: background-color 0.2s ease;
+
+		.empty-lane {
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			height: 100%;
+			min-height: 200px;
+			border: 2px dashed #d0d0d0;
+			border-radius: 8px;
+			background-color: #fafafa;
+
+			p {
+				color: #999;
+				font-size: 14px;
+				font-style: italic;
+				margin: 0;
+			}
+		}
+	}
+}
