@@ -7,62 +7,58 @@
           "global.core",
           "global.landing-page"
         ],
-        "label": "My Component",
+        "label": "Task Board 1",
         "tileIcon": "./tile-icon/generic-tile-icon.svg",
-        "description": "A description of my component",
+        "description": "Kanban-style task board with draggable cards.",
         "category": "primitives"
       },
-      "properties":
-      [
+      "properties": [
+          {
+            "name": "cards",
+            "label": "Cards",
+            "description": "Configure the cards to display on the board (JSON string format)",
+            "fieldType": "string",
+            "defaultValue": "[{\"cardId\":\"1\",\"header\":\"Design Landing Page\",\"content\":\"Create mockups and wireframes for the new landing page\",\"footer\":\"Due: Dec 15\",\"lane\":\"0\",\"backgroundColor\":\"red\"},{\"cardId\":\"2\",\"header\":\"API Integration\",\"content\":\"Integrate payment gateway API\",\"footer\":\"Priority: High\",\"lane\":\"0\",\"backgroundColor\":\"yellow\"},{\"cardId\":\"3\",\"header\":\"Database Migration\",\"content\":\"Migrate customer data to new schema\",\"footer\":\"Assigned to: John\",\"lane\":\"1\",\"backgroundColor\":\"black\"},{\"cardId\":\"4\",\"header\":\"Code Review\",\"content\":\"Review pull request\",\"footer\":\"2 comments\",\"lane\":\"1\",\"backgroundColor\":\"white\"},{\"cardId\":\"5\",\"header\":\"Deploy to Production\",\"content\":\"Deploy version 2.1.0\",\"footer\":\"Completed\",\"lane\":\"1\",\"backgroundColor\":\"white\"},{\"cardId\":\"6\",\"header\":\"Update Documentation\",\"content\":\"Update API documentation with new endpoints\",\"footer\":\"Completed\",\"lane\":\"2\",\"backgroundColor\":\"pink\"}]",
+            "mandatory": false
+          }
+      ],
+      "events": [
         {
-          "name": "backgroundColor",
-          "label": "Background Color",
-          "fieldType": "choice",
-          "readOnly": false,
-          "typeMetadata": {
-            "choices": [
-              {
-                "label": "Red",
-                "value": "red"
-              },
-              {
-                "label": "Green",
-                "value": "green"
-              },
-              {
-                "label": "Yellow",
-                "value": "yellow"
-              },
-              {
-                "label": "Blue",
-                "value": "blue"
-              },
-              {
-                "label": "White",
-                "value": "white"
-              },
-              {
-                "label": "Black",
-                "value": "black"
-              }
-            ],
-            "schema": {
-              "type": "string"
+          "name": "CARD_MOVED_TO_LANE",
+          "label": "Card Moved to Lane",
+          "description": "Fired when a card is moved from one lane to another (not when dropped in same lane)",
+          "payload": [
+            {
+              "name": "cardId",
+              "label": "Card ID",
+              "description": "ID of the card that was moved",
+              "fieldType": "string"
+            },
+            {
+              "name": "cardData",
+              "label": "Card Data",
+              "description": "Complete card data including updated lane",
+              "fieldType": "json"
+            },
+            {
+              "name": "oldLane",
+              "label": "Old Lane",
+              "description": "Lane ID where the card was before",
+              "fieldType": "string"
+            },
+            {
+              "name": "newLane",
+              "label": "New Lane",
+              "description": "Lane ID where the card was moved to",
+              "fieldType": "string"
+            },
+            {
+              "name": "timestamp",
+              "label": "Timestamp",
+              "description": "ISO timestamp of when the move occurred",
+              "fieldType": "string"
             }
-          },
-          "defaultValue": "white",
-          "description": "Apply a background color to the cards",
-          "valueType": "string"
-        },
-        {
-          "name": "cardData",
-          "label": "Card Data",
-          "fieldType": "string",
-          "description": "Array of card objects with header, content, and footer (Enter as JSON)",
-          "defaultValue": "[{\"header\":\"Card Header 1\",\"content\":\"Card Content 1\",\"footer\":\"Card Footer 1\"},{\"header\":\"Card Header 2\",\"content\":\"Card Content 2\",\"footer\":\"Card Footer 2\"}]",
-          "valueType": "string",
-          "mandatory": false,
-          "readOnly": false
+          ]
         }
       ]
     }
